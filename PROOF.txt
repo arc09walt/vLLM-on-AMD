@@ -1,0 +1,25 @@
+PROOF - vLLM made Windows on the RX 6800 (Road B)
+Desk proofs from the campaign stones, lines verbatim from the
+desk reports. The app build appends its own self-knock below
+the line when it runs.
+
+=== Stone 12 - the engine proof (2026-12-02, desk report) ===
+Qwen/Qwen2.5-0.5B-Instruct, eager, TRITON_ATTN, on the brick.
+platform class: RocmPlatform
+platform module: vllm.platforms.rocm
+PLATFORM KNOCK ANSWERED
+(MainProcess pid=21188) INFO 12-02 02:06:19 [gpu_worker.py:795] Available KV cache memory: 11.88 GiB
+(MainProcess pid=21188) INFO 12-02 02:06:19 [kv_cache_utils.py:1168] GPU KV cache size: 1,038,016 tokens, Maximum concurrency for 2,048 tokens per request: 506.84x
+(MainProcess pid=21188) INFO 12-02 02:06:36 [core.py:458] init engine (profile, create kv cache, warmup model) took 35.62 s
+FIRST TOKENS:  Paris. It is the largest city in Europe and the second largest city in the
+VLLM STONE12 ENGINE OK
+
+=== Stone 18 - the serve proof (2026-12-02, desk report) ===
+Qwen/Qwen2.5-3B-Instruct served on 127.0.0.1:8000.
+starting: vllm serve Qwen/Qwen2.5-3B-Instruct --host 127.0.0.1 --port 8000 --enforce-eager --attention-backend TRITON_ATTN --gpu-memory-utilization 0.85 --max-model-len 4096
+health door answered
+SERVE MODEL: Qwen/Qwen2.5-3B-Instruct
+SERVE ANSWER: The capital of Japan is Tokyo.
+VLLM STONE18 SERVE OK
+
+=== This seat's own build knock (appended by build-vllm.cmd) ===

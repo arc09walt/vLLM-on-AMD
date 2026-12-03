@@ -1,0 +1,12 @@
+[project]
+name = "uvloop"
+version = "0.21.0+brick"
+description = "Windows shim answering uvloop's surface from asyncio (vLLM-on-AMD Road B)"
+requires-python = ">=3.11"
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["uvloop"]
